@@ -7,12 +7,12 @@ def test_add_task():
     t = tk.add_task(data, "Réviser Git")
     assert t["id"] == 1 and len(data) == 1
  
- 
+ #test empty task
 def test_add_task_titre_vide():
     with pytest.raises(ValueError):
         tk.add_task([], "   ")
  
- 
+ #test list
 def test_list_pending():
     data = []
     tk.add_task(data, "A")
@@ -20,7 +20,7 @@ def test_list_pending():
     data[0]["done"] = True
     assert len(tk.list_tasks(data, only_pending=True)) == 1
  
- 
+ #test completing a task
 def test_complete_task():
     data = []
     tk.add_task(data, "A")
